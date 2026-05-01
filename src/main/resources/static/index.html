@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Staff Portal | Taskify</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="icon">🎓</span>
+            <div class="logo-text">
+                <strong>Taskify</strong>
+                <span>Staff Management Portal</span>
+            </div>
+        </div>
+        <button id="openTaskModalBtn" class="primary-btn pulse">
+            <span>+</span> Assign Academic Task
+        </button>
+    </header>
+
+    <main class="container">
+        <div class="card main-card">
+            <div class="card-header">
+                <h2>Faculty Registration</h2>
+                <p>Add new professor or staff member to the department.</p>
+            </div>
+
+            <form id="employeeForm" class="clean-form">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="empName" placeholder="Prof. Chetan Meherkhamb" required>
+                </div>
+                <div class="input-group">
+                    <label>Academic Department</label>
+                    <select id="empDept" required>
+                        <option value="" disabled selected>Select Department...</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Mechanical">Mechanical Engineering</option>
+                        <option value="E&TC">Electronics & Telecommunication</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Official Email</label>
+                    <input type="email" id="empEmail" placeholder="sanjivani.@college.edu" required>
+                </div>
+                <button type="submit" class="primary-btn full-width">Add to Faculty List</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button id="closeModalBtn" class="close-btn">&times;</button>
+            <div class="modal-header">
+                <h2>Assignment Detail</h2>
+                <p>Allocate exam duties or project guidance.</p>
+            </div>
+
+            <form id="taskForm" class="clean-form">
+                <div class="input-group">
+                    <label>Select Staff Member</label>
+                    <select id="employeeSelect" required>
+                        <option value="">Fetching List...</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Task / Responsibility</label>
+                    <input type="text" id="taskDesc" placeholder="e.g. Internal Oral Exam Duty" required>
+                </div>
+                <div class="input-group">
+                    <label>Submission Deadline</label>
+                    <input type="date" id="taskDeadline" required>
+                </div>
+                <button type="submit" class="primary-btn full-width accent-btn">Confirm Assignment</button>
+            </form>
+        </div>
+    </div>
+    <!-- Dashboard Section to view all tasks -->
+    <section class="dashboard-container">
+        <div class="card wide-card">
+            <div class="card-header">
+                <h2>Active Task Dashboard</h2>
+                <p>Track all assignments given to the faculty members.</p>
+                <button id="refreshTasksBtn" class="primary-btn outline small">🔄 Refresh List</button>
+            </div>
+
+            <div class="table-responsive">
+                <table id="taskTable">
+                    <thead>
+                        <tr>
+                            <th>Task ID</th>
+                            <th>Staff Name</th>
+                            <th>Task Description</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taskTableBody">
+                        <!-- Data will be loaded here via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
